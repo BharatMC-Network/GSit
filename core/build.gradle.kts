@@ -13,6 +13,9 @@ dependencies {
     compileOnly("me.clip:placeholderapi:2.12.2")
     compileOnly("com.github.GriefPrevention:GriefPrevention:18.0.0")
     compileOnly("com.intellectualsites.plotsquared:plotsquared-core:7.5.12")
+    testImplementation("org.junit.jupiter:junit-jupiter:5.11.4")
+    testImplementation("io.papermc.paper:paper-api:26.1.2.build.+")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher:1.11.4")
 }
 
 java {
@@ -22,6 +25,10 @@ java {
 
 tasks.compileJava {
     options.release = 16
+}
+
+tasks.test {
+    useJUnitPlatform()
 }
 
 publishing {
