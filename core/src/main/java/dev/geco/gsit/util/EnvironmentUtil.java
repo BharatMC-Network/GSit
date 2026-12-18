@@ -30,6 +30,7 @@ public class EnvironmentUtil {
             } else if(!gSitMain.getPlotSquaredLink().canUseInLocation(location, player)) return false;
         }
         if(gSitMain.getWorldGuardLink() != null && !gSitMain.getWorldGuardLink().canUseInLocation(location, player, flag)) return false;
+        if(gSitMain.getBharatLandsLink() != null && !gSitMain.getBharatLandsLink().canUseInLocation(location, player)) return false;
         return gSitMain.getGriefPreventionLink() == null || gSitMain.getGriefPreventionLink().canUseInLocation(location, player);
     }
 

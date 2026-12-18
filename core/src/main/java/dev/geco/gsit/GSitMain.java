@@ -20,6 +20,7 @@ import dev.geco.gsit.event.PlayerEventHandler;
 import dev.geco.gsit.event.PlayerSitEventHandler;
 import dev.geco.gsit.event.SitEventHandler;
 import dev.geco.gsit.event.feature.SpinConfusionEventHandler;
+import dev.geco.gsit.link.BharatLandsLink;
 import dev.geco.gsit.link.GriefPreventionLink;
 import dev.geco.gsit.link.PlaceholderAPILink;
 import dev.geco.gsit.link.PlotSquaredLink;
@@ -77,6 +78,7 @@ public class GSitMain extends JavaPlugin {
     private EnvironmentUtil environmentUtil;
     private EntityUtil entityUtil;
     private GriefPreventionLink griefPreventionLink;
+    private BharatLandsLink bharatLandsLink;
     private PlaceholderAPILink placeholderAPILink;
     private PlotSquaredLink plotSquaredLink;
     private WorldGuardLink worldGuardLink;
@@ -122,6 +124,8 @@ public class GSitMain extends JavaPlugin {
     public EntityUtil getEntityUtil() { return entityUtil; }
 
     public GriefPreventionLink getGriefPreventionLink() { return griefPreventionLink; }
+
+    public BharatLandsLink getBharatLandsLink() { return bharatLandsLink; }
 
     public PlaceholderAPILink getPlaceholderAPILink() { return placeholderAPILink; }
 
@@ -322,6 +326,10 @@ public class GSitMain extends JavaPlugin {
             }
             worldGuardLink.registerFlagHandlers();
         } else worldGuardLink = null;
+
+        plugin = Bukkit.getPluginManager().getPlugin("BharatLands");
+        if(plugin != null && plugin.isEnabled()) bharatLandsLink = new BharatLandsLink(this);
+        else bharatLandsLink = null;
     }
 
     private void printPluginLinks(CommandSender sender) {
@@ -329,6 +337,7 @@ public class GSitMain extends JavaPlugin {
         if(placeholderAPILink != null) messageService.sendMessage(sender, "Plugin.plugin-link", "%Link%", Bukkit.getPluginManager().getPlugin("PlaceholderAPI").getName());
         if(plotSquaredLink != null) messageService.sendMessage(sender, "Plugin.plugin-link", "%Link%", Bukkit.getPluginManager().getPlugin("PlotSquared").getName());
         if(worldGuardLink != null) messageService.sendMessage(sender, "Plugin.plugin-link", "%Link%", Bukkit.getPluginManager().getPlugin("WorldGuard").getName());
+        if(bharatLandsLink != null) messageService.sendMessage(sender, "Plugin.plugin-link", "%Link%", Bukkit.getPluginManager().getPlugin("BharatLands").getName());
     }
 
     public String getSource() {
